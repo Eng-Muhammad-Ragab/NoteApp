@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NoteApp.Views.StudentView"
+             xmlns:viewModels="clr-namespace:NoteApp.ViewModels"
+             >
+    <ContentView.BindingContext>
+        <viewModels:StudentViewModel>
+            
+        </viewModels:StudentViewModel>
+    </ContentView.BindingContext>
+
+    <VerticalStackLayout>
+        <Label 
+            Text="Student Data"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            />
+        <Frame>
+            <VerticalStackLayout>
+                <Label 
+                    Text="Name"
+                    />
+                <Entry Text="{Binding Name}"
+                       />
+                <Label 
+                    Text="Age"
+                    />
+                <Entry Text="{Binding Age}"
+                       Keyboard="Numeric"/>
+                <Label 
+                    Text="Level"
+                    />
+                <Entry Text="{Binding Level}"
+                       />
+                <Button Command="{Binding AddStudentCommand}" Text="Add Student"/>
+            </VerticalStackLayout>
+        </Frame>
+        <HorizontalStackLayout>
+            <ListView Margin="20"  ItemsSource="{Binding Students}" SelectedItem="{Binding SelectedStudent }">
+            <ListView.ItemTemplate>
+                <DataTemplate >
+                    <TextCell 
+                Text="{Binding Age}" Detail="{Binding Level }"/>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        </HorizontalStackLayout>
+        <Button Margin="10" Text="remove" Command="{Binding DeleteStudentCommand}"/>
+        <Button Margin="10" Text="Update" Command="{Binding UpdateStudentCommand}"/>
+    </VerticalStackLayout>
+</ContentView>
