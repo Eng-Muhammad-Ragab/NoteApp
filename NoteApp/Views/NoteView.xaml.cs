@@ -6,4 +6,9 @@ public partial class NoteView : ContentView
 	{
 		InitializeComponent();
 	}
+
+    private void ListView_ItemSelected(object sender, SelectedItemChangedEventArgs e)
+    {
+
+    }
 }

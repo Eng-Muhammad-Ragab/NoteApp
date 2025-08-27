@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
-using CommunityToolkit.Maui.Core;
-using CommunityToolkit.Maui;
+using NoteApp.Data;
+using NoteApp.ViewModels;
+using NoteApp.Views;
+
 namespace NoteApp
 {
     public static class MauiProgram
@@ -8,11 +10,16 @@ namespace NoteApp
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
-            builder.UseMauiApp<App>().UseMauiCommunityToolkitCore().ConfigureFonts(fonts =>
+            StudentContext studentContext = new StudentContext();
+            studentContext.Database.EnsureCreated();
+            builder.UseMauiApp<App>().ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-            }).UseMauiCommunityToolkit();
+            });
+            // Singleton
+            builder.Services.AddSingleton<StudentView>();
+            builder.Services.AddSingleton<StudentViewModel>();
 #if DEBUG
             builder.Logging.AddDebug();
 #endif

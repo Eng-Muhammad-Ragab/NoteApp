@@ -1,73 +1,100 @@
 ﻿using NoteApp.Models;
-using System.Collections.ObjectModel;
-using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using System.Collections.ObjectModel;
+using NoteApp.Data;
+using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
 
 namespace NoteApp.ViewModels
 {
-    
-    public class StudentViewModel : ObserverableObject
+
+    public partial class StudentViewModel : ObservableObject
 
     {
         [ObservableProperty]
-        private int _age;
+        int age;
 
         [ObservableProperty]
-        private string _name;
+        string name;
 
         [ObservableProperty]
-        private string _level;
+        string level;
 
         [ObservableProperty]
-        private Students _selectedStudent;
-        public ObservableCollection<Students> Students { get; set; }
+        Student selectedStudent;
+        public ObservableCollection<Student> Students { get; set; }
 
+        private StudentData datahelper;
+      
         public StudentViewModel()
         {
-            Students = new ObservableCollection<Students>();
+            Students = new ObservableCollection<Student>();
+            datahelper = new StudentData();
+            LoadData();
+            //Students = datahelper.GetAllAsync().Result != null ? new ObservableCollection<Student>(datahelper.GetAllAsync().Result) : new ObservableCollection<Student>();
+
         }
         [RelayCommand]
-        private void UpdateStudent()
+        private async void UpdateStudent()
         {
+            LoadData();
             foreach (var student in Students.ToList())
             {
-                if(SelectedStudent==student)
+                if (SelectedStudent == student)
                 {
-                    var NewStudent = new Students()
+                    var NewStudent = new Student()
                     {
                         Age = Age,
                         Name = Name,
                         Level = Level,
 
                     };
-                    Students.Remove(student);
-                    Students.Add(NewStudent);
+                    await datahelper.UpdateAsync(student.StudentId, NewStudent);
+                    LoadData();
 
                 }
             }
-           
+
         }
         [RelayCommand]
-        private void DeleteStudent(object obj)
+        private async Task DeleteStudent()
         {
-            Students.Remove(SelectedStudent);
+            await datahelper.DeleteAsync(SelectedStudent.StudentId);
+            LoadData();
         }
         [RelayCommand]
-        private void AddStudent()
+        private async Task AddStudent()
         {
-            var student = new Students();
+            var student = new Student();
             student.Name = Name;
             student.Level = Level;
             student.Age = Age;
             if (student.Age > 20 && student.Level != "" && student.Name != "")
             {
-                Students.Add(student);
+               await datahelper.AddAsync(student);
+                LoadData();
                 Name = string.Empty;
                 Level = string.Empty;
                 Age = 0;
             }
 
+        }
+        //public void setData()
+        //{
+        //    Level = SelectedStudent.Level;
+        //    Age = SelectedStudent.Age;
+        //    Name = SelectedStudent.Name;
+
+        //}
+        public void LoadData()
+        {
+            Students.Clear();
+            var students = datahelper.GetAllAsync().Result;
+            foreach (var student in students)
+            {
+                Students.Add(student);
+            }
         }
     }
 }

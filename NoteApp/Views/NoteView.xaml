@@ -21,7 +21,7 @@
                 <Editor Text="{Binding NoteContent}" Placeholder="Enter note content" HeightRequest="100"/>
             </VerticalStackLayout>
         </Frame>
-        <ListView   ItemsSource="{Binding NoteList}" SelectedItem="{Binding SelectedNote}">
+        <ListView  ItemSelected="ListView_ItemSelected"  ItemsSource="{Binding NoteList}" SelectedItem="{Binding SelectedNote}">
             <ListView.ItemTemplate>
                 <DataTemplate >
                     <TextCell 

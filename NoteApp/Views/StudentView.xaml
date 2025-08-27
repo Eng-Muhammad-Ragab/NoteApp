@@ -37,7 +37,7 @@
             </VerticalStackLayout>
         </Frame>
         <HorizontalStackLayout>
-            <ListView Margin="20"  ItemsSource="{Binding Students}" SelectedItem="{Binding SelectedStudent }">
+            <ListView Margin="20" ItemSelected="ListView_ItemSelected"  ItemsSource="{Binding Students}" SelectedItem="{Binding SelectedStudent }">
             <ListView.ItemTemplate>
                 <DataTemplate >
                     <TextCell 

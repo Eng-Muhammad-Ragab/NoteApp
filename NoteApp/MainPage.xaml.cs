@@ -1,15 +1,18 @@
-﻿using System.ComponentModel;
+﻿using NoteApp.Views;
+using System.ComponentModel;
 
 namespace NoteApp
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        private readonly StudentView _studentView;
 
-        public MainPage()
+        public MainPage(StudentView studentView)
         {
-            InitializeComponent();
-            Container.Content = new Views.StudentView();
+            InitializeComponent( );
+            
+            _studentView = studentView;
+            Container.Content = _studentView;
         }
     }
 }
